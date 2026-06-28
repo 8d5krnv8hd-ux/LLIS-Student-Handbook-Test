@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Week at School | LLIS</title>
+<meta name="description" content="Everything S1 students need to know to start confidently at LLIS - day by day, step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* ── First Week page extras ─────────────────────────────────── */
+
+  /* Day timeline */
+  .day-timeline { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
+
+  .day-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .day-card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md) var(--space-xl);
+    background: var(--midnight);
+    color: #fff;
+  }
+
+  .day-card__head--mon { background: #1E3A5F; }
+  .day-card__head--tue { background: #2D5282; }
+  .day-card__head--wed { background: #3B6E9B; }
+  .day-card__head--thu { background: #4A7A6D; }
+  .day-card__head--fri { background: #5A8A5A; }
+
+  .day-card__num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    display: block;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .day-card__title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #fff;
+    margin: 0;
+  }
+
+  .day-card__emoji {
+    font-size: 1.8rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .day-card__body {
+    padding: var(--space-lg) var(--space-xl);
+  }
+
+  .day-card__tasks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+  }
+
+  .day-card__tasks li {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--cream);
+    font-size: 0.95rem;
+    box-shadow: none;
+  }
+
+  .day-card__tasks li::before { display: none; }
+
+  .task-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--silver);
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: #fff;
+  }
+
+  .day-card__tasks li.done .task-check {
+    background: var(--fern);
+    border-color: var(--fern);
+    position: relative;
+  }
+  .day-card__tasks li.done .task-check::after {
+    content: "✓";
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .task-text { color: var(--charcoal); line-height: 1.55; }
+  .task-text .task-link { font-weight: 700; }
+
+  /* Checklist / packing list */
+  .pack-grid {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: 1fr;
+    margin-top: var(--space-xl);
+  }
+  @media (min-width: 640px) {
+    .pack-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .pack-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg) var(--space-xl);
+    border-top: 4px solid var(--midnight);
+  }
+  .pack-card:nth-child(1) { border-top-color: var(--steel); }
+  .pack-card:nth-child(2) { border-top-color: var(--fern); }
+  .pack-card:nth-child(3) { border-top-color: var(--amber); }
+  .pack-card:nth-child(4) { border-top-color: var(--terracotta); }
+
+  .pack-card h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    font-size: 1rem;
+  }
+
+  .pack-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .pack-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.93rem;
+    color: var(--charcoal);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .pack-list li::before {
+    content: "□";
+    font-size: 1rem;
+    color: var(--silver);
+    flex-shrink: 0;
+    margin-top: 0px;
+    font-family: var(--font-mono);
+  }
+
+  /* People cards */
+  .people-grid {
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: 1fr;
+    margin-top: var(--space-xl);
+  }
+  @media (min-width: 640px) {
+    .people-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .people-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .person-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  .person-card__icon {
+    font-size: 2rem;
+    width: 48px;
+    height: 48px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .person-card h4 { font-size: 0.95rem; margin-bottom: 2px; }
+  .person-card p { font-size: 0.88rem; color: var(--slate); margin: 0; line-height: 1.55; }
+
+  /* Fix: make in-page nav sticky so script.js's scrollIntoView()
+     never needs to scroll the PAGE to reveal a subnav link */
+  nav.subnav.page-toc {
+    position: sticky !important;
+    top: 65px;
+    z-index: 90;
+    background: var(--cream);
+    border-bottom: 1px solid var(--silver);
+    padding: var(--space-sm) var(--space-lg) !important;
+    margin: 0 !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Map placeholder */
+  .map-placeholder {
+    background: linear-gradient(135deg, #eef1f5 0%, #e0e8f0 100%);
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--silver);
+    padding: var(--space-3xl) var(--space-xl);
+    text-align: center;
+    color: var(--slate);
+    margin-top: var(--space-xl);
+  }
+  .map-placeholder p { margin: 0; font-size: 0.92rem; }
+
+  /* Setup steps */
+  .steps { display: grid; gap: var(--space-md); margin-top: var(--space-xl); }
+  .step {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-start;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    box-shadow: var(--shadow-sm);
+  }
+  .step__num {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+    background: var(--midnight);
+    border-radius: var(--radius-pill);
+    min-width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .step__body h4 { margin-bottom: var(--space-xs); font-size: 1rem; }
+  .step__body p { color: var(--slate); font-size: 0.95rem; margin: 0; }
+
+  /* Quick win banner */
+  .quick-wins {
+    background: linear-gradient(135deg, var(--midnight) 0%, var(--steel) 100%);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl) var(--space-xl);
+    color: #fff;
+    margin-top: var(--space-xl);
+  }
+  .quick-wins h3 { color: #fff; margin-bottom: var(--space-lg); }
+  .quick-wins-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .quick-wins-list li {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .quick-wins-list li::before { display: none; }
+  .qw-icon {
+    font-size: 1.15rem;
+    width: 34px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav__brand">
+      <img src="assets/llis-logo-dark.svg" alt="LLIS logo" class="nav__logo">
+      LLIS Student Handbook
+    </a>
+    <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html">Life at LLIS</a></li>
+      <li><a href="first-week.html" aria-current="page" class="is-active">My First Week</a></li>
+      <li><a href="behaviour.html">Behaviour Guide</a></li>
+      <li><a href="code-of-conduct.html">Rules A-Z</a></li>
+      <li><a href="contacts.html">Contacts</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="https://www.llis.lu" target="_blank" rel="noopener">llis.lu ↗</a></li>
+      <li class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-switch__btn is-active" type="button">EN</button>
+        <button class="lang-switch__btn" type="button">FR</button>
+        <button class="lang-switch__btn" type="button">DE</button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE INTRO
+════════════════════════════════════════════════════════════ -->
+<section class="page-intro page-intro--media">
+  <div class="container">
+    <div>
+      <p class="eyebrow" style="color: rgba(255,255,255,0.7);">S1 Students · School Year 2026/2027</p>
+      <h1>My First Week at School 🎒</h1>
+      <p class="lead">
+        Starting secondary school is a big moment. New building, new teachers, new faces - and a lot of things
+        happening at once. This page walks you through your first five days at LLIS, step by step, so nothing
+        catches you off guard. Keep it open on your phone and tick things off as you go.
+      </p>
+      <div class="hero__actions" style="margin-top: var(--space-xl);">
+        <a href="#day-by-day" class="btn btn--primary">See your first week day by day</a>
+        <a href="#pack-your-bag" class="btn btn--secondary">What to bring on Day 1</a>
+      </div>
+      <div class="hero__meta" style="margin-top: var(--space-lg);">
+        <span>For S1 students</span>
+        <span>School Year 2025 / 2026</span>
+        <span>Last updated: June 2026</span>
+      </div>
+    </div>
+    <div class="page-intro__art">
+      <img src="https://picsum.photos/seed/llis-s1-first/800/600" alt="Students arriving at LLIS - placeholder image" loading="lazy" width="800" height="600">
+    </div>
+  </div>
+</section>
+
+<!-- In-page navigation -->
+<nav class="subnav page-toc" aria-label="On this page">
+  <a href="#pack-your-bag">🎒 Pack Your Bag</a>
+  <a href="#before-you-arrive">📋 Before You Arrive</a>
+  <a href="#finding-your-way">🗺️ Finding Your Way</a>
+  <a href="#key-people">👋 Key People</a>
+  <a href="#day-by-day">📅 Day by Day</a>
+  <a href="#digital-setup">💻 Digital Setup</a>
+  <a href="#quick-wins">✅ Quick Wins</a>
+</nav>
+
+<main>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PACK YOUR BAG
+  ════════════════════════════════════════════════════════════ -->
+  <section id="pack-your-bag" class="section section--alt">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--practical">
+        <p class="tag tag--practical">🎒 Day 1 Essentials</p>
+        <h2>Pack Your Bag</h2>
+        <p class="lead">You don't need everything on Day 1 - teachers will tell you what to buy and bring over the first few days. This is what you absolutely need from the very first morning.</p>
+      </div>
+
+      <div class="pack-grid">
+        <div class="pack-card">
+          <h4>📄 Documents</h4>
+          <ul class="pack-list">
+            <li>Your timetable (from WebUntis - see <a href="#digital-setup">Digital Setup</a>)</li>
+            <li>Any enrolment or registration documents your parents received</li>
+            <li>Health insurance card (useful to have on you at all times)</li>
+          </ul>
+        </div>
+        <div class="pack-card">
+          <h4>📚 School supplies</h4>
+          <ul class="pack-list">
+            <li>A notebook (any format - one is enough for now)</li>
+            <li>Pens and pencils</li>
+            <li>A folder or binder to collect papers given out during the week</li>
+            <li>Your tablet or laptop if you already have one set up</li>
+          </ul>
+        </div>
+        <div class="pack-card">
+          <h4>🥪 Food &amp; drink</h4>
+          <ul class="pack-list">
+            <li>A water bottle (you can refill it at school)</li>
+            <li>A snack for the 10:15 break</li>
+            <li>Either cash or a topped-up myCard for lunch (ask your parents)</li>
+          </ul>
+        </div>
+        <div class="pack-card">
+          <h4>👟 PE &amp; extras</h4>
+          <ul class="pack-list">
+            <li>PE kit if you have PE on Day 1 - check your timetable</li>
+            <li>Non-marking indoor sports shoes</li>
+            <li>A locker lock if you already have one (or ask at the secretariat)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--info" style="margin-top: var(--space-xl);">
+        <h4>Good to know</h4>
+        <p>Teachers usually spend the first lesson of each subject handing out materials lists and explaining what you'll need. Don't panic-buy everything before school starts - wait until you've had each subject once, then shop for what's needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       BEFORE YOU ARRIVE
+  ════════════════════════════════════════════════════════════ -->
+  <section id="before-you-arrive" class="section">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--support">
+        <p class="tag tag--support">📋 Preparation</p>
+        <h2>Before You Arrive</h2>
+        <p class="lead">A few things are worth sorting out before the first day - they'll save you stress during an already busy week.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <div class="step__body">
+            <h4>Install WebUntis on your phone or tablet</h4>
+            <p>WebUntis is your personal timetable app - you'll need it every single day. Set it up before Day 1 so you know exactly where to be first thing. Full instructions at <a href="https://sites.google.com/view/llis-student/untis-mobile" target="_blank" rel="noopener">sites.google.com/view/llis-student/untis-mobile ↗</a>. Your login details come from the school - if you haven't received them, contact the <a href="contacts.html">pupil secretariat</a>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <div class="step__body">
+            <h4>Check your Day 1 timetable</h4>
+            <p>Once WebUntis is set up, look at your timetable for the first day. Note where your first lesson is and at what time. You must be at your classroom before the bell at 07:55 - the building opens at 07:00.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <div class="step__body">
+            <h4>Top up your myCard</h4>
+            <p>Your myCard (student card) is what you use to pay for lunch in the school restaurant and snacks in the cafeteria. Ask your parents to top it up online via <a href="https://www.restopolis.lu" target="_blank" rel="noopener">restopolis.lu ↗</a> before the first week, so you're not caught short at lunchtime.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">4</div>
+          <div class="step__body">
+            <h4>Find out your bus route</h4>
+            <p>Many students travel by public bus. If you're new to the area, plan your route in advance so you're not guessing on the morning. School starts at 08:00 - aim to arrive at least 10 minutes early so you have time to find your classroom.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">5</div>
+          <div class="step__body">
+            <h4>Talk to your parents about the absence process</h4>
+            <p>If you're ever ill, your parents need to contact the school on the same day and provide a written excuse within 3 calendar days of your return. It's worth them knowing this before they need it - full details at <a href="index.html#absences">Absences &amp; Illness</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FINDING YOUR WAY
+  ════════════════════════════════════════════════════════════ -->
+  <section id="finding-your-way" class="section section--alt">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--practical">
+        <p class="tag tag--practical">🗺️ Campus</p>
+        <h2>Finding Your Way Around</h2>
+        <p class="lead">LLIS is a large building. Getting lost in the first few days is completely normal - everyone does it. Here are the places you'll visit most often and how to find them.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="info-card">
+          <h4>🚪 Main Entrance</h4>
+          <p>The main entrance is the only authorised entry point for students. This is where you come in every morning and where you'll collect your student card in the first week. If you're not sure where it is, look for the main road signage for LLIS.</p>
+        </div>
+        <div class="info-card">
+          <h4>🏢 Student Secretariat</h4>
+          <p>Your first stop for anything administrative - student card, locker key, absence notes, late arrivals. It's located near the main entrance. When in doubt: go to the secretariat.</p>
+        </div>
+        <div class="info-card">
+          <h4>🏫 Wings 1, 2 &amp; 3</h4>
+          <p>The school is divided into three classroom wings. Your timetable will show room codes like <strong>S1.204</strong> - the first number is the wing (S1 = Wing 1), the second pair is the floor and room number.</p>
+        </div>
+        <div class="info-card">
+          <h4>☕ Cafeteria</h4>
+          <p>Open before school and during breaks. You'll find it near the main hall - it sells sandwiches, hot food, drinks and snacks. Pay with your myCard (student card).</p>
+        </div>
+        <div class="info-card">
+          <h4>🍽️ School Restaurant</h4>
+          <p>Hot lunches are served here during Periods 6 and 7. Check your WebUntis timetable to see which shift applies to you. Return your tray and cutlery to the trolleys when you're done.</p>
+        </div>
+        <div class="info-card">
+          <h4>📚 School Library</h4>
+          <p>A quiet space for study and reading, open during free periods and breaks. You can borrow up to 3 books at a time for one month. Great for a calm lunch break if the cafeteria feels too busy.</p>
+        </div>
+        <div class="info-card">
+          <h4>🔑 Lockers</h4>
+          <p>Lockers are in the classroom corridors. You'll pick up your locker key from the secretariat (€20 refundable deposit). You can access your locker even during breaks - just go alone, not in a group.</p>
+        </div>
+        <div class="info-card">
+          <h4>⛹️ Sports Facilities</h4>
+          <p>PE takes place in the sports halls and swimming pool. Do not enter before your PE teacher has arrived. Your timetable will show which facility to head to for each lesson.</p>
+        </div>
+        <div class="info-card">
+          <h4>🏡 Schoolyard</h4>
+          <p>During the two daily breaks (10:15–10:30 and 14:20–14:30), you can go to the schoolyard. The corridor wings are off-limits during breaks - use the yard, hall, atrium or cafeteria instead.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--warning" style="margin-top: var(--space-xl);">
+        <h4>If you're lost</h4>
+        <p>Ask any teacher, supervisor or staff member - they will always help you find where you need to be. Alternatively, look for room codes on your timetable: the first digit after the letter is the wing, the second digit is the floor. If you're late to your first lesson because you couldn't find the room, tell your teacher why - they understand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       KEY PEOPLE
+  ════════════════════════════════════════════════════════════ -->
+  <section id="key-people" class="section">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--values">
+        <p class="tag tag--values">👋 People</p>
+        <h2>Key People to Know</h2>
+        <p class="lead">You'll meet a lot of people in your first week. Here are the ones who matter most for getting settled in - who they are and when to go to them.</p>
+      </div>
+
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="person-card__icon">👩‍🏫</div>
+          <div>
+            <h4>Your Class Teacher</h4>
+            <p>Your most important contact at LLIS. They know your timetable, handle your absences, and are the first person to go to if something's wrong. You'll meet them on Day 1.</p>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-card__icon">📋</div>
+          <div>
+            <h4>Class Representative</h4>
+            <p>A student elected from your own class. They pass on messages to teachers, report issues, and are good to know when you need to pass something on to the secretariat.</p>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-card__icon">🏫</div>
+          <div>
+            <h4>Student Secretariat</h4>
+            <p>Your administrative support team - student cards, locker keys, absence letters, and anything practical. Based near the main entrance; open every school day.</p>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-card__icon">💬</div>
+          <div>
+            <h4>SePAS Counsellors</h4>
+            <p>The school's student support and counselling service. If you're struggling socially, emotionally, or with school life in general - they're the people to talk to, confidentially. See <a href="contacts.html">Contacts</a>.</p>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-card__icon">🩺</div>
+          <div>
+            <h4>School Nurse / SSE</h4>
+            <p>If you feel unwell during the school day, go to the secretariat and ask for the nurse. Don't simply leave the building - your parents need to be contacted first.</p>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-card__icon">🛠️</div>
+          <div>
+            <h4>Caretaker (Loge)</h4>
+            <p>Any building or maintenance issue - broken furniture, a mess that needs sorting, a door that won't open - report it to the caretaker (Loge). They're also the person to tell about locker problems.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout--support" style="margin-top: var(--space-xl);">
+        <h4>A note on asking for help 💚</h4>
+        <p>Starting a new school is hard, and it's completely normal to feel lost, overwhelmed, or uncertain - especially in the first few weeks. Every adult at LLIS is there to support you. There is no such thing as a stupid question when you're new. If something isn't working, say so early - the sooner, the easier it is to fix. See the full <a href="contacts.html">Contacts page</a> for names, rooms and how to reach everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       DAY BY DAY
+  ════════════════════════════════════════════════════════════ -->
+  <section id="day-by-day" class="section section--alt">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--practical">
+        <p class="tag tag--practical">📅 Your First Week</p>
+        <h2>Day by Day</h2>
+        <p class="lead">Here's what to expect - and what to do - each day of your first week. Tick things off as you go.</p>
+      </div>
+
+      <div class="day-timeline">
+
+        <!-- Monday -->
+        <div class="day-card">
+          <div class="day-card__head day-card__head--mon">
+            <div>
+              <span class="day-card__num">Day 1</span>
+              <h3 class="day-card__title">Monday - The Big One</h3>
+            </div>
+            <span class="day-card__emoji">🌅</span>
+          </div>
+          <div class="day-card__body">
+            <ul class="day-card__tasks">
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Arrive at the main entrance by <strong>07:50 at the latest</strong>. The building opens at 07:00 - no need to rush if you're early.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Head to your first classroom and wait quietly at the front for your teacher. Check your WebUntis timetable for the room code.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Meet your <strong>class teacher</strong> - they'll introduce themselves and walk you through the basics of how things work at LLIS.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Collect your <strong>student card</strong> (if it wasn't given out at enrolment) - check with your class teacher or head to the secretariat.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Visit the secretariat to get your <strong>locker key</strong> (€20 deposit required - bring cash or ask your parents to transfer it).</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Eat lunch in the school restaurant or cafeteria - check your timetable for which lunch shift you're on (Period 6 or 7).</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">At the end of the day: collect any handouts safely in your folder. Take note of anything your teachers said you'd need from Day 2.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tuesday -->
+        <div class="day-card">
+          <div class="day-card__head day-card__head--tue">
+            <div>
+              <span class="day-card__num">Day 2</span>
+              <h3 class="day-card__title">Tuesday - Getting into It</h3>
+            </div>
+            <span class="day-card__emoji">📖</span>
+          </div>
+          <div class="day-card__body">
+            <ul class="day-card__tasks">
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Check your WebUntis timetable the night before so you know exactly where Period 1 is.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Connect to <strong>Microsoft Teams</strong> - your teachers will start sharing materials and announcements there. Setup guide at <a href="index.html#teams" class="task-link">Life at LLIS → Teams ↗</a>.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Note down any materials lists given by your teachers - this is when you'll start building your real shopping list for school supplies.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Use the 10:15 break to explore the building a little - find the toilets on the first floor (for use during lessons), the atrium, and your locker.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">If you have <strong>PE today</strong>: do not enter the sports hall before your teacher arrives. Bring your kit and non-marking indoor shoes.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Wednesday -->
+        <div class="day-card">
+          <div class="day-card__head day-card__head--wed">
+            <div>
+              <span class="day-card__num">Day 3</span>
+              <h3 class="day-card__title">Wednesday - Settling In</h3>
+            </div>
+            <span class="day-card__emoji">🤝</span>
+          </div>
+          <div class="day-card__body">
+            <ul class="day-card__tasks">
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">By now you should have received your <strong>eduroam WiFi</strong> login details (age 15+ only). Set up your device if eligible - guide at <a href="index.html#wifi" class="task-link">Life at LLIS → WiFi ↗</a>.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Start using your WebUntis homework diary - teachers will begin entering homework from this week onwards.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Say hello to someone new at lunch - the school restaurant is a great place to meet people from other classes in your year.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Ask your class teacher or a classmate about <strong>extracurricular activities</strong> - sign-ups happen at the start of the year and places fill quickly. See <a href="index.html#extracurricular" class="task-link">Life at LLIS → Extracurricular ↗</a>.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Check <a href="https://padlet.com/tlc58/learning-toolbox-s1-s3-sdg8ogp6zl8d004b" target="_blank" rel="noopener" class="task-link">the S1–S3 Learning Toolbox ↗</a> - it has study tips and resources tailored to your year group.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Thursday -->
+        <div class="day-card">
+          <div class="day-card__head day-card__head--thu">
+            <div>
+              <span class="day-card__num">Day 4</span>
+              <h3 class="day-card__title">Thursday - Finding Your Rhythm</h3>
+            </div>
+            <span class="day-card__emoji">⚙️</span>
+          </div>
+          <div class="day-card__body">
+            <ul class="day-card__tasks">
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Review all the handouts and materials lists from the week. Work with your parents to buy anything you're missing before next Monday.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Make sure your locker is working and you know how to access it efficiently before and after class - go alone, not in a group with friends.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">If anything has been confusing or stressful this week, write it down and make a plan to talk to your class teacher or SePAS about it tomorrow.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Check that your myCard still has credit - top up via <a href="https://www.restopolis.lu" target="_blank" rel="noopener" class="task-link">restopolis.lu ↗</a> if it's running low.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Friday -->
+        <div class="day-card">
+          <div class="day-card__head day-card__head--fri">
+            <div>
+              <span class="day-card__num">Day 5</span>
+              <h3 class="day-card__title">Friday - First Week Done 🎉</h3>
+            </div>
+            <span class="day-card__emoji">🏁</span>
+          </div>
+          <div class="day-card__body">
+            <ul class="day-card__tasks">
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Do a final check: do you have your student card, locker key, and WebUntis working? These three things will matter every day all year.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Look at next week's timetable on WebUntis and check if any homework or preparation has already been entered.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">If extracurricular sign-ups are open, register via WebUntis in your browser (not the app) - see the <a href="index.html#extracurricular" class="task-link">how-to guide ↗</a>.</span>
+              </li>
+              <li>
+                <span class="task-check"></span>
+                <span class="task-text">Take a breath - you've made it through your first week. It gets easier and more familiar from here. Well done. 👏</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       DIGITAL SETUP
+  ════════════════════════════════════════════════════════════ -->
+  <section id="digital-setup" class="section">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--practical">
+        <p class="tag tag--practical">💻 Digital Tools</p>
+        <h2>Digital Setup</h2>
+        <p class="lead">Two tools run your school life at LLIS. Both need a little setup - do this before or during your first week.</p>
+      </div>
+
+      <h3>1. WebUntis - Your Timetable &amp; Diary</h3>
+      <p class="prose" style="margin: var(--space-md) 0 var(--space-lg);">WebUntis is where your timetable, homework, test dates, and absences live. Your teachers update it every day - check it every morning and evening.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <div class="step__body">
+            <h4>Download the Untis Mobile app</h4>
+            <p>Available on iOS and Android. Search for "Untis Mobile" in the App Store or Google Play.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <div class="step__body">
+            <h4>Find your school</h4>
+            <p>Search for <strong>LLIS</strong> or <strong>Lënster Lycée International</strong> when prompted.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <div class="step__body">
+            <h4>Log in with your school credentials</h4>
+            <p>Your login details come from the school. If you haven't received them, contact the <a href="contacts.html">pupil secretariat</a>. Full guide: <a href="https://sites.google.com/view/llis-student/untis-mobile" target="_blank" rel="noopener">sites.google.com/view/llis-student/untis-mobile ↗</a></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="mt-xl">2. Microsoft Teams - Class Communication</h3>
+      <p class="prose" style="margin: var(--space-md) 0 var(--space-lg);">Teachers share documents, make announcements, and communicate outside of lessons through Microsoft Teams. You'll be added to your class channel automatically - just download the app and log in with your school Microsoft account.</p>
+
+      <div class="callout callout--info">
+        <h4>WiFi at school (age 15+ only)</h4>
+        <p>S1 students are not yet eligible for the eduroam school WiFi - access is restricted to students aged 15 and above. You can use your own mobile data, or wait until a later school year. This is a ministry-level decision and LLIS cannot grant exceptions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       QUICK WINS
+  ════════════════════════════════════════════════════════════ -->
+  <section id="quick-wins" class="section section--alt">
+    <div class="container">
+      <div class="section-head accent-bar accent-bar--values">
+        <p class="tag tag--values">✅ Summary</p>
+        <h2>Quick Wins - First Week Checklist</h2>
+        <p class="lead">Here's everything you should have sorted by the end of your first week. If anything is still missing, it's not too late - sort it in Week 2.</p>
+      </div>
+
+      <div class="quick-wins">
+        <h3>By the end of Week 1, you should have ✓</h3>
+        <ul class="quick-wins-list">
+          <li><span class="qw-icon">🪪</span>Your student card (collected from the secretariat)</li>
+          <li><span class="qw-icon">🔑</span>Your locker key (€20 deposit paid, key in hand)</li>
+          <li><span class="qw-icon">📱</span>WebUntis installed, logged in, and showing your correct timetable</li>
+          <li><span class="qw-icon">💬</span>Microsoft Teams set up and joined to your class channel</li>
+          <li><span class="qw-icon">💳</span>Your myCard topped up and working for the cafeteria and restaurant</li>
+          <li><span class="qw-icon">📝</span>Materials lists from all your teachers (to shop for in Week 2)</li>
+          <li><span class="qw-icon">👩‍🏫</span>Your class teacher's name - and how to contact them if needed</li>
+          <li><span class="qw-icon">🗺️</span>A rough sense of where everything is on campus</li>
+          <li><span class="qw-icon">🎭</span>An idea of which extracurricular activities you'd like to try</li>
+          <li><span class="qw-icon">🧘</span>A deep breath - the hardest week is behind you</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--support" style="margin-top: var(--space-xl);">
+        <h4>Still have questions?</h4>
+        <p>The <a href="faq.html">FAQ page</a> covers a long list of "what happens if..." scenarios - lost cards, sick days, missing homework, what to do in an emergency. And the <a href="contacts.html">Contacts page</a> has every name, room number and email address you might need. Your class teacher is always the best first call.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <div class="site-footer__brand"><img src="assets/llis-logo-light.svg" alt="LLIS logo" class="nav__logo"> LLIS</div>
+      <p>Lënster Lycée International School. This page is part of the LLIS Student Handbook 2026/27 - designed to help S1 students navigate their first week at secondary school.</p>
+    </div>
+    <div>
+      <h4>On this site</h4>
+      <ul>
+        <li><a href="index.html">Life at LLIS</a></li>
+        <li><a href="first-week.html">My First Week (S1)</a></li>
+        <li><a href="behaviour.html">Behaviour Guide</a></li>
+        <li><a href="code-of-conduct.html">Rules A-Z</a></li>
+        <li><a href="contacts.html">Contacts &amp; Emergency</a></li>
+        <li><a href="faq.html">FAQ - "What happens if...?"</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Useful links</h4>
+      <ul>
+        <li><a href="https://www.llis.lu" target="_blank" rel="noopener">School website - llis.lu</a></li>
+        <li><a href="https://www.restopolis.lu" target="_blank" rel="noopener">Restopolis (menus &amp; myCard)</a></li>
+        <li><a href="https://sites.google.com/view/llis-student/untis-mobile" target="_blank" rel="noopener">WebUntis setup guide</a></li>
+        <li class="mono">Emergency: 112</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__feedback container">
+    <i data-lucide="message-circle" style="width:20px;height:20px;flex-shrink:0;color:rgba(255,255,255,0.5);"></i>
+    <p><strong>Feedback?</strong> Spotted a mistake, found something unclear, or have an idea for improvement? We&#39;d love to hear from you - please send your feedback to <a href="mailto:communication@llis.lu">communication@llis.lu</a></p>
+  </div>
+  <div class="site-footer__bottom container">
+    LLIS Student Handbook · School Year 2026/2027 · Last updated June 2026
+  </div>
+</footer>
+
+<a href="#" class="to-top no-print" aria-label="Back to top">↑</a>
+
+<script src="script.js"></script>
+</body>
+</html>
