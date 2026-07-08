@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   LLIS STUDENT WELCOME PACK — Shared Stylesheet
+   LLIS STUDENT WELCOME PACK - Shared Stylesheet
    Lënster Lycée International School
    Brand system: Midnight / Steel / Sage / Fern / Terracotta / Blush / Amber
    ════════════════════════════════════════════════════════════════ */
@@ -830,6 +830,13 @@ table tr.tt-open   td { background: rgba(232,168,48,0.12); }
 .callout h4 { margin-bottom: var(--space-sm); }
 .callout p, .callout li { color: var(--charcoal); }
 
+/* "Good to know" / "Please note" - standardised callout pattern.
+   Good to know = callout--info (blue) + lightbulb icon.
+   Please note  = callout--danger (terracotta) + circle-alert icon.
+   Icon goes inside the <h4>, e.g. <h4><i data-lucide="lightbulb"></i> Good to know</h4> */
+.callout--danger h4 { color: #8a3428; }
+.callout--danger p  { color: #6b281e; }
+
 /* ── Two-column / grid layouts ─────────────────────────────────── */
 .grid-2 { display: grid; gap: var(--space-lg); grid-template-columns: 1fr; }
 @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
@@ -980,30 +987,151 @@ table tr.tt-open   td { background: rgba(232,168,48,0.12); }
 }
 
 /* ── Behaviour level cards ──────────────────────────────────────── */
+/* Each tier = a bold header band ("vor die Kiste") followed by a
+   3-column box read left to right: Example Behaviours → Possible
+   Responses → Supportive Focus & Key Contacts. */
+.level-group { margin-bottom: var(--space-xl); }
+
+.level-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--space-lg);
+  row-gap: 2px;
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-left: 6px solid var(--sage);
+  background: rgba(200,221,181,0.28);
+}
+.level-header.level-2 { border-left-color: var(--amber); background: rgba(232,168,48,0.16); }
+.level-header.level-3 { border-left-color: var(--terracotta); background: rgba(200,90,74,0.14); }
+.level-header.level-4 { border-left-color: var(--cat-safety); background: rgba(192,74,58,0.14); }
+
+.level-header .level-title { display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
+.level-header .level-title h3 { margin: 0; font-size: 1.45rem; }
+.level-header .level-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--midnight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.level-header .level-subtitle {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--midnight);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.level-header .level-focus-tag {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--charcoal);
+  opacity: 0.75;
+  margin: 0;
+}
+
 .level-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  align-items: start;
   background: #fff;
-  border-radius: var(--radius-lg);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: var(--space-lg) var(--space-xl);
-  margin-bottom: var(--space-lg);
   border-left: 6px solid var(--sage);
 }
 .level-card.level-2 { border-left-color: var(--amber); }
 .level-card.level-3 { border-left-color: var(--terracotta); }
 .level-card.level-4 { border-left-color: var(--cat-safety); background: rgba(192,74,58,0.05); }
-.level-card .level-title { display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-sm); }
-.level-card .level-title h3 { margin: 0; }
-.level-card .level-num {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--slate);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+@media (max-width: 880px) {
+  .level-card { grid-template-columns: 1fr; }
 }
+
+.level-card__col { padding: 0 var(--space-lg); min-width: 0; }
+.level-card__col:first-child { padding-left: 0; }
+.level-card__col:last-child { padding-right: 0; }
+.level-card__col--responses,
+.level-card__col--support {
+  border-left: 1px solid var(--silver);
+}
+@media (max-width: 880px) {
+  .level-card__col { padding: 0; }
+  .level-card__col--responses,
+  .level-card__col--support {
+    border-left: none;
+    border-top: 1px solid var(--silver);
+    padding-top: var(--space-md);
+    margin-top: var(--space-md);
+  }
+}
+
 .level-card p { margin-bottom: var(--space-sm); }
 .level-card p:last-child { margin-bottom: 0; }
 .level-card .label { font-weight: 700; color: var(--midnight); }
+
+/* Big, clear column titles - same visual weight as the "Level 1" heading
+   in the band above the box */
+.level-card__col-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--midnight);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 var(--space-md);
+}
+
+/* Sub-headings + bullet lists used inside a level-card
+   (Example behaviours / Possible responses / Supportive actions) */
+.level-card .sub-heading {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--midnight);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-lg);
+  margin-bottom: 4px;
+}
+.level-card .sub-heading:first-of-type { margin-top: 0; }
+.level-card ul.sub-list { padding-left: 1.15em; margin: 0 0 var(--space-sm); }
+.level-card ul.sub-list li {
+  color: var(--charcoal);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 3px;
+}
+.level-card ul.sub-list li + li { margin-top: 3px; }
+
+/* Key-contacts pills */
+.contact-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.contact-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--midnight);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin: 4px 6px 4px 0;
+}
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cream);
+  border: 1px solid var(--silver);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.contact-pill .lucide, .contact-lead .lucide { width: 12px; height: 12px; }
 
 /* ── Code of Conduct rule cards ────────────────────────────────── */
 .conduct-item {
@@ -1494,6 +1622,8 @@ h4 .lucide               { width: 15px; height: 15px; vertical-align: -2px; marg
 [data-theme="dark"] .callout--info    { background: rgba(45,82,130,.22);  border-color: rgba(45,82,130,.45); }
 [data-theme="dark"] .callout--warning { background: rgba(232,168,48,.14); border-color: rgba(232,168,48,.40); }
 [data-theme="dark"] .callout--danger  { background: rgba(200,90,74,.16);  border-color: rgba(200,90,74,.45); }
+[data-theme="dark"] .callout--danger h4 { color: #f0a894; }
+[data-theme="dark"] .callout--danger p  { color: #e0a08c; }
 [data-theme="dark"] .callout--support { background: rgba(90,138,90,.16);  border-color: rgba(90,138,90,.38); }
 
 /* Dark: tags */
@@ -1507,7 +1637,7 @@ h4 .lucide               { width: 15px; height: 15px; vertical-align: -2px; marg
 [data-theme="dark"] .faq-item summary { color: #d8e5f0; }
 [data-theme="dark"] .draft-banner { background: rgba(232,168,48,.10); color: #c9a050; }
 
-/* Dark: nav/header/footer already dark — leave unchanged */
+/* Dark: nav/header/footer already dark - leave unchanged */
 
 /* ════════════════════════════════════════════════════════════════
    ACCESSIBILITY
@@ -1534,7 +1664,7 @@ h4 .lucide               { width: 15px; height: 15px; vertical-align: -2px; marg
 .site-footer :focus-visible { outline-color: var(--sage); }
 [data-theme="dark"] :focus-visible { outline-color: var(--sage); }
 
-/* Font size steps — toggled via html.fs-1 / html.fs-2 */
+/* Font size steps - toggled via html.fs-1 / html.fs-2 */
 html.fs-1 body { font-size: 19.5px; }
 html.fs-2 body { font-size: 22px; }
 

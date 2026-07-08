@@ -212,7 +212,7 @@
     '<button class="a11y-btn" id="a11y-fs-up"   aria-label="Larger text"  title="Larger text">A+</button>';
   document.body.appendChild(toolbar);
 
-  // — Dark mode toggle —
+  // - Dark mode toggle -
   var btnDark = document.getElementById('a11y-dark');
 
   function updateDarkBtn() {
@@ -232,7 +232,7 @@
     updateDarkBtn();
   });
 
-  // — Font size toggle —
+  // - Font size toggle -
   var currentFs = savedFs;
   var btnFsDown = document.getElementById('a11y-fs-down');
   var btnFsUp   = document.getElementById('a11y-fs-up');
